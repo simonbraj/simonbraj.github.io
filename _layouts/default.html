@@ -13,14 +13,15 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="nav" id="nav">
     <div class="nav-inner">
-      <a class="logo" href="#top" aria-label="Home">{{ site.data.profile.initials }}</a>
+      <a class="logo" href="{{ '/' | relative_url }}" aria-label="Home">{{ site.data.profile.initials }}</a>
       <nav aria-label="Primary">
-        <a href="#about">About</a>
-        <a href="#leadership">Leadership</a>
-        <a href="#evangelist">Evangelist</a>
-        <a href="#skills">Skills</a>
-        <a href="#work">Work</a>
-        <a class="pill" href="#contact">Contact</a>
+        <a href="{{ '/' | relative_url }}#about">About</a>
+        <a href="{{ '/' | relative_url }}#leadership">Leadership</a>
+        <a href="{{ '/' | relative_url }}#evangelist">Evangelist</a>
+        <a href="{{ '/' | relative_url }}#skills">Skills</a>
+        <a href="{{ '/' | relative_url }}#work">Work</a>
+        <a href="{{ '/lab/' | relative_url }}">Lab</a>
+        <a class="pill" href="{{ '/' | relative_url }}#contact">Contact</a>
       </nav>
     </div>
   </header>

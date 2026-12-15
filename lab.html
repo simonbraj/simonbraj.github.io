@@ -1,0 +1,85 @@
+---
+layout: default
+title: "BMP Lab: The Route That Vanished"
+permalink: /lab/
+---
+<section class="hero lab-hero" id="top">
+  <p class="eyebrow reveal">Interactive simulation · BGP Monitoring Protocol</p>
+  <h1 class="reveal plain">The route that vanished.</h1>
+  <p class="tagline reveal">Every BGP session is <span class="grad">green</span>. The service is still unreachable. Click through four moments and watch what BMP reveals.</p>
+</section>
+
+<section class="block lab" id="sim">
+  <div class="sim">
+    <div class="sim-top">
+      <div class="topo-wrap">
+        <svg id="topo" viewBox="0 0 640 330" role="img" aria-label="Network topology: two edge routers peering with a hub router that streams BMP to a collector">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+          </defs>
+          <!-- links -->
+          <line id="link-a" x1="150" y1="80"  x2="300" y2="165" class="lnk ok"/>
+          <line id="link-b" x1="150" y1="250" x2="300" y2="165" class="lnk ok"/>
+          <line id="link-bmp" x1="380" y1="165" x2="480" y2="165" class="lnk bmp" marker-end="url(#arr)"/>
+          <line x1="560" y1="165" x2="600" y2="165" class="lnk bmp" marker-end="url(#arr)" style="opacity:.0"/>
+          <!-- nodes -->
+          <g class="node"><rect x="40" y="48" width="130" height="64" rx="16"/><text x="105" y="74" class="n1">edge-a</text><text x="105" y="94" class="n2">AS65001 · Region A</text></g>
+          <g class="node"><rect x="40" y="218" width="130" height="64" rx="16"/><text x="105" y="244" class="n1">edge-b</text><text x="105" y="264" class="n2">AS65002 · Region B</text></g>
+          <g class="node hub"><rect x="290" y="133" width="100" height="64" rx="16"/><text x="340" y="160" class="n1">hub</text><text x="340" y="180" class="n2">AS65100</text></g>
+          <g class="node col"><rect x="480" y="125" width="140" height="80" rx="16"/><text x="550" y="154" class="n1">OpenBMP</text><text x="550" y="174" class="n2">Kafka → Vector</text><text x="550" y="192" class="n2">ClickHouse · Grafana</text></g>
+          <text x="430" y="152" class="lbl">BMP</text>
+          <text id="lbl-a" x="205" y="108" class="lbl pfx"></text>
+          <text x="105" y="140" class="lbl dim">eBGP session</text>
+        </svg>
+        <div class="sessions" aria-live="polite">
+          <span class="pill-s up">edge-a ↔ hub · Established</span>
+          <span class="pill-s up">edge-b ↔ hub · Established</span>
+        </div>
+      </div>
+
+      <div class="state-panel">
+        <h3>Hub route table <small>10.202.0.0/24 · "app-service"</small></h3>
+        <table class="state">
+          <tr><td>Received from edge-a <em>(pre-policy)</em></td><td id="s-pre" class="yes">present</td></tr>
+          <tr><td>Accepted into RIB <em>(post-policy)</em></td><td id="s-post" class="yes">present</td></tr>
+          <tr><td>Reachable by users?</td><td id="s-reach" class="yes">yes</td></tr>
+        </table>
+        <h3 style="margin-top:24px">Payment prefix <small>10.200.0.0/24</small></h3>
+        <table class="state">
+          <tr><td>Active path</td><td id="s-active" class="yes">Region A</td></tr>
+          <tr><td>Route flaps seen</td><td id="s-flaps">0</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="controls" role="group" aria-label="Scenario steps">
+      <button class="btn step" data-act="filter"><b>1</b> Filter at hub</button>
+      <button class="btn step" data-act="withdraw"><b>2</b> Withdraw route</button>
+      <button class="btn step" data-act="restore"><b>3</b> Restore</button>
+      <button class="btn step" data-act="churn"><b>4</b> Flap &amp; fail over</button>
+      <button class="btn link" data-act="reset">Reset</button>
+    </div>
+
+    <div class="insight" id="insight" aria-live="polite">
+      <strong>Baseline.</strong> edge-a advertises <code>10.202.0.0/24</code>. The hub receives it, accepts it, and BMP records both stages. Press <b>1</b> to begin.
+    </div>
+
+    <div class="log-wrap">
+      <div class="log-head"><h3>BMP event stream</h3><span>what the collector sees, live</span></div>
+      <div class="log" id="log" role="log" aria-live="off"></div>
+    </div>
+    <p class="fine">This is a browser simulation built from the same scenario as my <a href="https://github.com/simonbraj/bmp-lab">BMP lab</a> (FRR routers → OpenBMP → Kafka → Vector → ClickHouse and Loki → Grafana). Timestamps and events are modelled, not live telemetry.</p>
+  </div>
+</section>
+
+<section class="block" id="why">
+  <h2 class="reveal">Why BMP.</h2>
+  <div class="bento">
+    <div class="card static reveal"><h3>Pre vs post policy</h3><p><code>show bgp summary</code> only shows the accepted routes. BMP also shows what the neighbour <em>sent</em>, so you can prove a filter hid a prefix.</p></div>
+    <div class="card static reveal"><h3>History, not a snapshot</h3><p>Every add and withdraw is timestamped. By the time someone logs in to a router, the evidence is usually gone; BMP keeps it.</p></div>
+    <div class="card static reveal"><h3>Sessions can lie</h3><p>A healthy BGP session says nothing about which prefixes are alive. Route-level telemetry closes that gap.</p></div>
+  </div>
+  <div class="cta reveal"><a class="btn primary" href="https://github.com/simonbraj/bmp-lab">View the lab on GitHub</a><a class="btn link" href="{{ '/' | relative_url }}">Back home &rsaquo;</a></div>
+</section>
+
+<script defer src="{{ '/assets/js/lab.js' | relative_url }}"></script>

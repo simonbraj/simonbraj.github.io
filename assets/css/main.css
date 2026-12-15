@@ -136,3 +136,52 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding: 40px
   50%      { filter: drop-shadow(0 0 28px rgba(0,113,227,.38)) drop-shadow(0 0 64px rgba(255,55,95,.26)); }
 }
 @media (prefers-reduced-motion: reduce) { .hero h1 { animation: none; } }
+
+/* BMP lab simulation */
+.lab-hero { padding-bottom: 60px; }
+h1.plain { filter: none; animation: none; }
+.hero h1.plain { background: none; color: var(--fg); -webkit-text-fill-color: var(--fg); }
+.lab { padding-top: 20px; }
+.sim { background: var(--bg2); border-radius: 32px; padding: 28px; }
+.sim-top { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; }
+.topo-wrap, .state-panel, .log-wrap { background: var(--card); border-radius: 22px; padding: 20px; }
+#topo { width: 100%; height: auto; }
+.node rect { fill: var(--bg2); stroke: var(--line); stroke-width: 1.5; }
+.node.hub rect { fill: #e8f1fd; stroke: #bcd7f7; }
+.node.col rect { fill: #f3ecfd; stroke: #d9c4f7; }
+.node .n1 { text-anchor: middle; font-weight: 600; font-size: 16px; fill: var(--fg); }
+.node .n2 { text-anchor: middle; font-size: 11px; fill: var(--muted); }
+.lnk { stroke-width: 3; stroke-linecap: round; fill: none; color: #86868b; transition: stroke .4s; }
+.lnk.ok { stroke: #30d158; } .lnk.warn { stroke: #ff9f0a; stroke-dasharray: 7 7; } .lnk.bad { stroke: #ff453a; stroke-dasharray: 2 9; }
+.lnk.bmp { stroke: var(--blue); stroke-dasharray: 6 6; animation: dash 1.2s linear infinite; }
+@keyframes dash { to { stroke-dashoffset: -24; } }
+.lbl { font-size: 12px; fill: var(--blue); text-anchor: middle; font-weight: 600; }
+.lbl.dim { fill: var(--muted); font-weight: 400; }
+.lbl.pfx { font-size: 11px; text-anchor: start; }
+.lbl.pfx.ok { fill: #1a9c3d; } .lbl.pfx.warn { fill: #c77700; } .lbl.pfx.bad { fill: #d70015; }
+.sessions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+.pill-s { font-size: 13px; padding: 5px 12px; border-radius: 980px; background: #e6f8ec; color: #1a7f37; font-weight: 500; }
+.state-panel h3 { margin: 0 0 10px; font-size: 17px; letter-spacing: -.01em; }
+.state-panel h3 small { color: var(--muted); font-weight: 400; font-size: 13px; }
+.state { width: 100%; border-collapse: collapse; font-size: 15px; }
+.state td { padding: 9px 0; border-top: 1px solid var(--line); }
+.state td:last-child { text-align: right; font-weight: 600; }
+.state em { color: var(--muted); font-style: normal; font-size: 13px; }
+.yes { color: #1a9c3d; } .no { color: #d70015; }
+.controls { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0 16px; }
+.btn.step { background: var(--card); font-size: 16px; }
+.btn.step b { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 13px; margin-right: 8px; }
+.btn:disabled { opacity: .45; cursor: wait; }
+.insight { background: var(--card); border-left: 4px solid var(--blue); border-radius: 14px; padding: 16px 20px; font-size: 17px; line-height: 1.45; min-height: 84px; }
+.insight code, .fine code, .card code { background: var(--bg2); padding: 1px 6px; border-radius: 6px; font-size: .9em; }
+.log-wrap { margin-top: 16px; }
+.log-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+.log-head h3 { margin: 0; font-size: 17px; } .log-head span { color: var(--muted); font-size: 13px; }
+.log { height: 210px; overflow-y: auto; font: 13px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.ev { display: grid; grid-template-columns: 70px 100px 52px 120px 1fr; gap: 8px; padding: 2px 0; border-top: 1px solid var(--line); animation: pop .35s ease; }
+@keyframes pop { from { opacity: 0; transform: translateY(6px); } }
+.ev .t { color: var(--muted); } .ev .k { color: var(--blue); } .ev .m { color: var(--muted); }
+.ev.add .a { color: #1a9c3d; font-weight: 700; } .ev.del .a { color: #d70015; font-weight: 700; }
+.fine { color: var(--muted); font-size: 14px; margin: 14px 4px 0; }
+.fine a { text-decoration: underline; }
+@media (max-width: 860px) { .sim-top { grid-template-columns: 1fr; } .ev { grid-template-columns: 62px 1fr 44px; } .ev .p, .ev .m { grid-column: 2 / 4; } }

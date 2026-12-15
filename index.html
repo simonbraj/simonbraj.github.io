@@ -95,7 +95,7 @@ layout: default
       <h3>{{ w.title }}</h3>
       <p>{{ w.summary }}</p>
       <ul class="chips small">{% for t in w.tags %}<li>{{ t }}</li>{% endfor %}</ul>
-      {% if w.url %}<a class="more" href="{{ w.url }}">View on GitHub &rsaquo;</a>{% endif %}
+      {% if w.url %}<a class="more" href="{{ w.url | relative_url }}">{{ w.cta | default: "Learn more" }} &rsaquo;</a>{% endif %}
     </div>
     {% endfor %}
   </div>
