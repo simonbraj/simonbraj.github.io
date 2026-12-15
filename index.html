@@ -33,6 +33,26 @@ layout: default
   </div>
 </section>
 
+<section class="block" id="leadership">
+  <h2 class="reveal">Leadership.</h2>
+  <div class="bento two">
+    {% for l in p.leadership %}
+    <div class="card static reveal"><h3>{{ l.title }}</h3><p>{{ l.text }}</p></div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="block" id="evangelist">
+  <h2 class="reveal">Network evangelist.</h2>
+  <p class="lead reveal">{{ p.evangelist.intro }}</p>
+  <div class="bento two" style="margin-top:48px">
+    {% for t in p.evangelist.topics %}
+    <div class="card static reveal"><h3>{{ t.title }}</h3><p>{{ t.text }}</p></div>
+    {% endfor %}
+  </div>
+  <div class="cta reveal"><a class="btn primary" href="{{ p.links.linkedin }}">Invite me to speak</a></div>
+</section>
+
 <section class="block" id="recognition">
   <h2 class="reveal">Recognition.</h2>
   <div class="awards">

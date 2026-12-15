@@ -1,12 +1,12 @@
 # Edit ONLY this file to change the site's content.
-name: Simon Raj B
+name: Simon Raj
 initials: SR
 title: Engineering Manager
-focus: DevOps · Platform · SRE · AIOps
+focus: Network Evangelist · DevOps · AIOps · NetOps
 location: Bangalore, India
 tagline_before: "I build"
-tagline_emphasis: "resilient, intelligent platforms"
-tagline_after: "that run across clouds, regions and regulations."
+tagline_emphasis: "resilient, automated networks and platforms"
+tagline_after: "and the teams that run them."
 
 about: >
   DevOps engineering leader with 13+ years owning multi-region, mission-critical
@@ -40,24 +40,6 @@ recognitions:
   - icon: "🏆"
     title: "Winner, Netchrome Hackathon"
     detail: "Albertsons · AI automation platform"
-  - icon: "🥉"
-    title: "3rd Place, ARRIS Hackathon"
-    detail: "Self-healing captive portal automation"
-  - icon: "⭐"
-    title: "Spot Award"
-    detail: "ARRIS · technical leadership"
-  - icon: "🎤"
-    title: "Best Technical Speaker"
-    detail: "ARRIS Tech Talks"
-  - icon: "✨"
-    title: "Star Award"
-    detail: "Architecture excellence · national device and CPE rollout"
-  - icon: "📄"
-    title: "Top 10, ARRIS India Tech Conference"
-    detail: "5G Wi-Fi architecture paper"
-  - icon: "🚀"
-    title: "Absorbed into IBM full-time"
-    detail: "Recognised by IBM leadership for delivery ownership"
 
 career:
   - role: Engineering Manager, Platform Engineering
@@ -105,29 +87,43 @@ career:
       - "Automated MPLS circuit provisioning and fault detection in Python and Bash; built NOC dashboards."
 
 skill_groups:
-  - name: Cloud
-    items: [AWS, Azure, IBM Cloud, Satellite, OpenStack]
-  - name: Infrastructure as Code
-    items: [Terraform, Ansible, Helm, GitOps, Python, Go]
-  - name: CI/CD and DevSecOps
-    items: [Tekton, Jenkins, GitHub Actions, Secrets Management]
-  - name: AI and AIOps
-    items: [Ollama, LangChain, RAG, Azure OpenAI, Agentic Automation]
-  - name: Containers
-    items: [Kubernetes, OpenShift, Docker, k3s]
-  - name: Observability and SRE
-    items: [SLOs, Prometheus, Grafana, Loki, ClickHouse, Sysdig, Elastic]
-  - name: Compliance
-    items: [SOC 2, ISO 27001, FedRAMP, GDPR, DORA]
-  - name: Networking
-    items: [BGP, OSPF, MPLS, SD-WAN, BMP, DNS]
+  - name: Python and Software
+    items: [Python, Go, Bash, REST APIs, Netmiko, NAPALM, Nornir, FastAPI, Testing]
+  - name: Network Architecture
+    items: [BGP, OSPF, MPLS, SD-WAN, EVPN/VXLAN, Data Centre, Cloud Networking, QoS, DNS, Zero Trust]
+  - name: NetOps and Automation
+    items: [Ansible, Source of Truth, Nautobot, NetBox, Zero-Touch Provisioning, Streaming Telemetry, BMP, Config Compliance]
+  - name: DevOps and CI/CD
+    items: [Terraform, Helm, GitOps, Tekton, Jenkins, GitHub Actions, Progressive Rollout]
+  - name: AIOps and LLM SRE
+    items: [Ollama, LangChain, RAG, Azure OpenAI, Agentic Workflows, Anomaly Detection, Auto-remediation]
+  - name: SRE and Observability
+    items: [SLOs, Error Budgets, Prometheus, Grafana, Loki, ClickHouse, Sysdig, Elastic, Incident RCA]
+  - name: Cloud and Containers
+    items: [AWS, Azure, IBM Cloud, Kubernetes, OpenShift, k3s, Docker]
+  - name: Compliance and Security
+    items: [SOC 2, ISO 27001, FedRAMP, GDPR, DORA, Compliance-as-Code, IAM, JIT Access, Audit Evidence]
 
 certifications:
   - { name: "IBM Certified Advocate Plus", org: "IBM Cloud" }
   - { name: "Microsoft Certified Solutions Associate", org: "Microsoft" }
   - { name: "Silver Peak SD-WAN Specialist", org: "Silver Peak / HPE" }
-  - { name: "IBM First-Line Manager", org: "IBM Leadership Academy" }
-  - { name: "B.Tech, Information Technology", org: "Graduated 2012" }
+
+evangelist:
+  intro: "I'm a network evangelist. I speak and write about making networks programmable, observable and boring to operate."
+  topics:
+    - { title: "Network automation", text: "Intent-driven, zero-touch provisioning with Python, Ansible and APIs. From CLI-driven networks to source-of-truth driven ones." }
+    - { title: "DevOps practices", text: "GitOps, CI/CD gates, trunk-based delivery, progressive rollout and rollback, applied to network and platform teams." }
+    - { title: "NetOps and observability", text: "Streaming telemetry, BMP and SLO-based alerting that explain why a route changed, not just that a session is up." }
+    - { title: "AIOps and LLM SRE", text: "On-premises LLMs and RAG for triage, runbooks and RCA, keeping data in the enterprise." }
+
+leadership:
+  - { title: "Servant leadership", text: "I listen first, clear the path for engineers and give credit to the people who earned it." }
+  - { title: "Hiring and growth", text: "Structured hiring, clear career ladders, regular coaching and honest performance conversations." }
+  - { title: "Blameless culture", text: "Post-mortems that fix systems, not people. Failure becomes a durable engineering improvement." }
+  - { title: "Outcome-driven planning", text: "OKR-based roadmaps, risk management and cloud budget accountability with per-product cost attribution." }
+  - { title: "Engineering standards", text: "Code review, IaC policy, definition of done and production-readiness reviews applied consistently." }
+  - { title: "Stakeholder partnership", text: "Working with InfoSec, compliance, legal and executives so requirements are built in from day one." }
 
 work:
   - title: BMP Observability Lab
