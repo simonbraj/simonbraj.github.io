@@ -241,3 +241,20 @@ h2 { background: linear-gradient(180deg, var(--fg) 40%, #6e6e73); -webkit-backgr
 
 .reveal.in.done { transition: transform .4s cubic-bezier(.2,.8,.2,1), box-shadow .4s, opacity .3s, filter .3s; }
 .glass-card.reveal.in.done { transition: transform .25s ease-out; }
+
+/* work categories and decisions */
+.cat { align-self: flex-start; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; padding: 4px 10px; border-radius: 980px; margin-bottom: 14px; }
+.cat.networking { background: #e3f0ff; color: #0a64c8; }
+.cat.engineering { background: #f1e6fd; color: #8a3fd1; }
+.cat.leadership { background: #ffe6ec; color: #d1264f; }
+.card h3 { font-size: 24px; }
+.decisions { display: grid; gap: 18px; margin-top: 48px; }
+.decision { padding: 30px 32px; border-radius: 26px; background: linear-gradient(145deg, rgba(255,255,255,.85), rgba(255,255,255,.5));
+  -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255,255,255,.9); box-shadow: 0 1px 0 #fff inset, 0 18px 40px -22px rgba(60,50,140,.28); }
+.decision h3 { margin: 0 0 16px; font-size: 24px; letter-spacing: -.02em; }
+.decision dl { margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.decision dt { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.decision dd { margin: 0; font-size: 16px; line-height: 1.45; }
+.decision dl > div:last-child dd { color: #1a7f37; font-weight: 500; }
+@media (max-width: 860px) { .decision dl { grid-template-columns: 1fr; } }

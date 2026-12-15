@@ -104,14 +104,42 @@ layout: default
 
 <section class="block" id="work">
   <h2 class="reveal">Work.</h2>
-  <div class="bento">
+  <p class="lead reveal">Hands-on engineering, network architecture and the programmes I led.</p>
+  <div class="bento" style="margin-top:48px">
     {% for w in p.work %}
     <div class="card static reveal">
+      <span class="cat {{ w.category | downcase }}">{{ w.category }}</span>
       <h3>{{ w.title }}</h3>
       <p>{{ w.summary }}</p>
       <ul class="chips small">{% for t in w.tags %}<li>{{ t }}</li>{% endfor %}</ul>
-      {% if w.url %}<a class="more" href="{{ w.url | relative_url }}">{{ w.cta | default: "Learn more" }} &rsaquo;</a>{% endif %}
     </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="block" id="decisions">
+  <h2 class="reveal">Decisions.</h2>
+  <p class="lead reveal">{{ p.decisions_intro }}</p>
+  <div class="decisions">
+    {% for d in p.decisions %}
+    <article class="decision reveal">
+      <h3>{{ d.title }}</h3>
+      <dl>
+        <div><dt>Context</dt><dd>{{ d.context }}</dd></div>
+        <div><dt>The call</dt><dd>{{ d.call }}</dd></div>
+        <div><dt>Result</dt><dd>{{ d.result }}</dd></div>
+      </dl>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="block" id="team">
+  <h2 class="reveal">Building teams.</h2>
+  <p class="lead reveal">{{ p.team_intro }}</p>
+  <div class="bento two" style="margin-top:48px">
+    {% for t in p.team %}
+    <div class="card static reveal"><h3>{{ t.title }}</h3><p>{{ t.text }}</p></div>
     {% endfor %}
   </div>
 </section>
