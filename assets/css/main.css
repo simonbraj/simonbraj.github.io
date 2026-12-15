@@ -121,3 +121,18 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding: 40px
 .cert strong { display: block; font-size: 18px; letter-spacing: -.01em; }
 .cert span { color: var(--muted); font-size: 15px; }
 @media (max-width: 734px) { .timeline > li { grid-template-columns: 1fr; } .bento.two { grid-template-columns: 1fr; } }
+
+/* Glowing name */
+.hero h1 {
+  background: linear-gradient(100deg, #1d1d1f 0%, #0071e3 28%, #a855f7 52%, #ff375f 74%, #1d1d1f 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 22px rgba(0,113,227,.28)) drop-shadow(0 0 48px rgba(168,85,247,.22));
+  animation: flow 9s ease-in-out infinite alternate, pulse 4.5s ease-in-out infinite;
+}
+@keyframes flow { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+@keyframes pulse {
+  0%, 100% { filter: drop-shadow(0 0 18px rgba(0,113,227,.22)) drop-shadow(0 0 40px rgba(168,85,247,.16)); }
+  50%      { filter: drop-shadow(0 0 28px rgba(0,113,227,.38)) drop-shadow(0 0 64px rgba(255,55,95,.26)); }
+}
+@media (prefers-reduced-motion: reduce) { .hero h1 { animation: none; } }

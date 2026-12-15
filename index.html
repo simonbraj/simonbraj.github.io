@@ -9,7 +9,7 @@ layout: default
   <p class="tagline reveal">{{ p.tagline_before }} <span class="grad">{{ p.tagline_emphasis }}</span> {{ p.tagline_after }}</p>
   <div class="cta reveal">
     <a class="btn primary" href="{{ p.links.linkedin }}">Get in touch</a>
-    <a class="btn link" href="#career">See my career &rsaquo;</a>
+    <a class="btn link" href="#impact">See my impact &rsaquo;</a>
   </div>
   <div class="glow" aria-hidden="true"></div>
 </section>
@@ -64,22 +64,6 @@ layout: default
     </div>
     {% endfor %}
   </div>
-</section>
-
-<section class="block" id="career">
-  <h2 class="reveal">Career.</h2>
-  <ol class="timeline">
-    {% for c in p.career %}
-    <li class="reveal">
-      <div class="period">{{ c.period }}<small>{{ c.place }}</small></div>
-      <div>
-        <h3>{{ c.role }}</h3>
-        <p class="co">{{ c.company }}</p>
-        <ul>{% for pt in c.points %}<li>{{ pt }}</li>{% endfor %}</ul>
-      </div>
-    </li>
-    {% endfor %}
-  </ol>
 </section>
 
 <section class="block" id="skills">
