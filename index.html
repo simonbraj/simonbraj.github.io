@@ -4,14 +4,16 @@ layout: default
 {% assign p = site.data.profile %}
 
 <section class="hero" id="top">
-  <p class="eyebrow reveal">{{ p.title }} · {{ p.focus }}</p>
-  <h1 class="reveal">{{ p.name }}</h1>
-  <p class="tagline reveal">{{ p.tagline_before }} <span class="grad">{{ p.tagline_emphasis }}</span> {{ p.tagline_after }}</p>
-  <div class="cta reveal">
-    <a class="btn primary" href="{{ p.links.linkedin }}">Get in touch</a>
-    <a class="btn link" href="#impact">See my impact &rsaquo;</a>
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="glass-card reveal" id="glass">
+    <p class="eyebrow">{{ p.title }} · {{ p.focus }}</p>
+    <h1 data-text="{{ p.name }}">{{ p.name }}</h1>
+    <p class="tagline">{{ p.tagline_before }} <span class="grad">{{ p.tagline_emphasis }}</span> {{ p.tagline_after }}</p>
+    <div class="cta">
+      <a class="btn primary" href="{{ p.links.linkedin }}">Get in touch</a>
+      <a class="btn link" href="#impact">See my impact &rsaquo;</a>
+    </div>
   </div>
-  <div class="glow" aria-hidden="true"></div>
 </section>
 
 <section class="block" id="about">

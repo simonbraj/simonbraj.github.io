@@ -129,8 +129,6 @@ work:
   - title: BMP Observability Lab
     summary: "A home lab that streams BGP Monitoring Protocol data from FRR routers through OpenBMP, Kafka and Vector into Loki and ClickHouse, visualised in Grafana, all on k3s."
     tags: [BGP, Kafka, ClickHouse, Grafana, k3s]
-    url: /lab/
-    cta: Try the simulation
   - title: NetPulse
     summary: "LLM/RAG infrastructure intelligence that answers questions across inventory, config state, runbooks and compliance, with the model running on-premises."
     tags: [Ollama, LangChain, RAG]
