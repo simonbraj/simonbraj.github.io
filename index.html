@@ -18,10 +18,10 @@ layout: default
 
 <section class="block" id="about">
   <h2 class="reveal">About.</h2>
-  <p class="lead reveal">{{ p.about }}</p>
+  <p class="lead scrub">{{ p.about }}</p>
   <div class="stats">
     {% for s in p.stats %}
-    <div class="stat reveal"><strong>{{ s.value }}</strong><span>{{ s.label }}</span></div>
+    <div class="stat reveal"><strong data-count="{{ s.value }}">{{ s.value }}</strong><span>{{ s.label }}</span></div>
     {% endfor %}
   </div>
 </section>
@@ -53,6 +53,19 @@ layout: default
     {% endfor %}
   </div>
   <div class="cta reveal"><a class="btn primary" href="{{ p.links.linkedin }}">Invite me to speak</a></div>
+</section>
+
+<section class="block" id="writing">
+  <h2 class="reveal">Writing.</h2>
+  <p class="lead reveal">Notes on network automation, DevOps practices, AIOps and engineering leadership.</p>
+  <div class="bento" id="posts" style="margin-top:48px">
+    <a class="card reveal" href="{{ p.links.medium }}">
+      <h3>Read my blog on Medium</h3>
+      <p>Articles on network automation, DevOps, SRE and applying LLMs to operations.</p>
+      <span class="more">medium.com/@simonbraj &rsaquo;</span>
+    </a>
+  </div>
+  <div class="cta reveal"><a class="btn primary" href="{{ p.links.medium }}">All articles on Medium</a></div>
 </section>
 
 <section class="block" id="recognition">
@@ -109,6 +122,7 @@ layout: default
   <div class="cta reveal">
     <a class="btn primary" href="{{ p.links.linkedin }}">LinkedIn</a>
     <a class="btn" href="{{ p.links.github }}">GitHub</a>
+    <a class="btn" href="{{ p.links.medium }}">Medium</a>
     <a class="btn" href="mailto:{{ p.links.email }}">Email</a>
   </div>
 </section>
