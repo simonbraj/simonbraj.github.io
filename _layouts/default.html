@@ -28,7 +28,27 @@
     {{ content }}
   </main>
   <footer>
+    {% if site.goatcounter != "" %}<p class="visitors" id="visitors" hidden><strong id="vcount">0</strong> visitors</p>{% endif %}
     <p>© {{ 'now' | date: "%Y" }} {{ site.data.profile.name }}. All rights reserved.</p>
+      {% if site.goatcounter != "" %}<p class="privacy">This site counts visits with GoatCounter, a privacy-friendly service. No cookies and no personal profiles.</p>{% endif %}
   </footer>
+  {% if site.goatcounter != "" %}
+  <script>
+    window.GC_CODE = "{{ site.goatcounter }}";
+    (function () {
+      // Visit the site once with ?me to exclude this browser from counting and stats.
+      if (/[?&]me(=|&|$)/.test(location.search)) { localStorage.setItem('skipgc', 't'); localStorage.setItem('goatcounter', 't'); }
+      if (localStorage.getItem('skipgc') === 't') return;
+      var s = document.createElement('script');
+      s.async = true; s.src = '//gc.zgo.at/count.js';
+      s.setAttribute('data-goatcounter', 'https://' + window.GC_CODE + '.goatcounter.com/count');
+      document.body.appendChild(s);
+    })();
+    fetch('https://{{ site.goatcounter }}.goatcounter.com/counter/TOTAL.json')
+      .then(function (r) { return r.json(); })
+      .then(function (d) { document.getElementById('vcount').textContent = d.count; document.getElementById('visitors').hidden = false; })
+      .catch(function () {});
+  </script>
+  {% endif %}
 </body>
 </html>

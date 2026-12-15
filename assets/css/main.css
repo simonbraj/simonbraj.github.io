@@ -183,3 +183,7 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding: 40px
   .aurora i, .glass-card::after, .hero h1, .hero h1::before { animation: none; }
 }
 @media (max-width: 734px) { .glass-card { padding: 40px 22px; border-radius: 32px; } .hero { padding-top: 110px; } }
+
+.visitors { font-size: 15px; margin: 0 0 8px; }
+.visitors strong { font-size: 22px; letter-spacing: -.02em; color: var(--fg); }
+.privacy { font-size: 12px; margin: 10px 0 0; }

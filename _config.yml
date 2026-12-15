@@ -14,3 +14,7 @@ exclude:
   - README.md
   - Gemfile
   - Gemfile.lock
+
+# Visitor analytics (GoatCounter). Put your site code here once you sign up at goatcounter.com
+# e.g. goatcounter: "simonraj"  ->  https://simonraj.goatcounter.com
+goatcounter: ""
