@@ -258,3 +258,12 @@ h2 { background: linear-gradient(180deg, var(--fg) 40%, #6e6e73); -webkit-backgr
 .decision dd { margin: 0; font-size: 16px; line-height: 1.45; }
 .decision dl > div:last-child dd { color: #1a7f37; font-weight: 500; }
 @media (max-width: 860px) { .decision dl { grid-template-columns: 1fr; } }
+
+/* decisions as tiles */
+.decisions { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+.decision { display: flex; flex-direction: column; padding: 32px; border-radius: 28px; transition: transform .4s cubic-bezier(.2,.8,.2,1), box-shadow .4s; }
+.decision:hover { transform: translateY(-6px); box-shadow: 0 1px 0 #fff inset, 0 30px 60px -24px rgba(80,60,200,.35); }
+.decision h3 { font-size: 23px; line-height: 1.2; margin-bottom: 20px; }
+.decision dl { grid-template-columns: 1fr; gap: 14px; }
+.decision dl > div:last-child { margin-top: auto; padding: 14px 16px; border-radius: 16px; background: #e8f8ee; }
+.decision dl > div:last-child dt { color: #1a7f37; }
