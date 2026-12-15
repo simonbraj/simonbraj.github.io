@@ -1,51 +1,141 @@
-# ✏️  Edit ONLY this file to change your site's content.
-name: Your Name
-initials: YN
-title: Your Title
-focus: Your Focus Area
-tagline_before: "I turn"
-tagline_emphasis: "real problems"
-tagline_after: "into systems people can build, run, and trust."
+# Edit ONLY this file to change the site's content.
+name: Simon Raj B
+initials: SR
+title: Engineering Manager
+focus: DevOps · Platform · SRE · AIOps
+location: Bangalore, India
+tagline_before: "I build"
+tagline_emphasis: "resilient, intelligent platforms"
+tagline_after: "that run across clouds, regions and regulations."
 
 about: >
-  Write three or four sentences here: what you do, what you care about,
-  and what you're known for. Keep it human and specific.
+  DevOps engineering leader with 13+ years owning multi-region, mission-critical
+  infrastructure in regulated cloud environments, including 6+ years leading pods of
+  10+ engineers. I work across AWS, Azure and IBM Cloud, and I use AI agents and
+  on-premises LLMs to remove operational toil. I still review Terraform and debug
+  production incidents alongside the on-call team.
 
 links:
-  linkedin: https://www.linkedin.com/in/YOUR-LINKEDIN/
+  linkedin: https://www.linkedin.com/in/simon-r-1693b061
   github: https://github.com/simonbraj
   email: simonbraj@hotmail.com
 
 stats:
-  - { value: "10+", label: "Years of experience" }
-  - { value: "50+", label: "Projects delivered" }
-  - { value: "5",   label: "Certifications" }
+  - { value: "13+",    label: "Years in infrastructure" }
+  - { value: "10+",    label: "Engineers led" }
+  - { value: "40%",    label: "Less manual cloud ops" }
+  - { value: "$180K+", label: "Annual AI cost avoided" }
+
+highlights:
+  - title: "40% less manual cloud operations"
+    text: "Python and Go automation, pipeline-gated CI/CD, Helm-driven deploys and IaC governance across US and Europe production regions at IBM Cloud."
+  - title: "$180K+ saved on AI spend"
+    text: "Designed an on-premises LLM and RAG architecture (Ollama, LangChain) for NetPulse, avoiding external token costs while keeping data inside the enterprise."
+  - title: "Resilience, proven by drills"
+    text: "Owned DR for geo-distributed IBM Cloud Object Storage: recovery runbooks, failover drills, game days and blameless post-mortems with documented RTO/RPO."
+  - title: "Compliance built in"
+    text: "SOC 2, ISO 27001, FedRAMP and GDPR data-residency controls delivered as code, with least-privilege and just-in-time access."
+
+recognitions:
+  - icon: "🏆"
+    title: "Winner, Netchrome Hackathon"
+    detail: "Albertsons · AI automation platform"
+  - icon: "🥉"
+    title: "3rd Place, ARRIS Hackathon"
+    detail: "Self-healing captive portal automation"
+  - icon: "⭐"
+    title: "Spot Award"
+    detail: "ARRIS · technical leadership"
+  - icon: "🎤"
+    title: "Best Technical Speaker"
+    detail: "ARRIS Tech Talks"
+  - icon: "✨"
+    title: "Star Award"
+    detail: "Architecture excellence · national device and CPE rollout"
+  - icon: "📄"
+    title: "Top 10, ARRIS India Tech Conference"
+    detail: "5G Wi-Fi architecture paper"
+  - icon: "🚀"
+    title: "Absorbed into IBM full-time"
+    detail: "Recognised by IBM leadership for delivery ownership"
 
 career:
-  - role: Role Title
-    company: Company
-    period: 2022 – Present
-    summary: One or two lines on scope and impact.
-  - role: Previous Role
-    company: Company
-    period: 2018 – 2022
-    summary: One or two lines on scope and impact.
+  - role: Engineering Manager, Platform Engineering
+    company: Albertsons Companies
+    period: Nov 2025 – Present
+    place: Bangalore and US · AWS + Azure
+    points:
+      - "Lead Network Shared Services and Enterprise Intelligent Automation: roadmap, cloud budget and a 10+ engineer pod across India and the US."
+      - "Architected NetPulse, an LLM/RAG infrastructure-intelligence platform spanning 7+ technology verticals, running on an on-premises LLM."
+      - "Built CharlieWare, an AI operations platform for triage and lower MTTR; led Backstage developer-portal integration."
+      - "Set zero-touch provisioning and compliance-as-code standards with Terraform, Ansible, Helm and GitOps."
+  - role: Cloud Software Engineering Manager, IBM Cloud Object Storage
+    company: IBM
+    period: Nov 2022 – Oct 2025
+    place: Bangalore · US and Europe accountability
+    points:
+      - "Owned engineering and 24x7 operations of a SOC 2 Type II and ISO 27001 platform across US-West, US-East and Frankfurt."
+      - "Cut manual cloud operations by 40% with pipeline-gated CI/CD, health validation and Helm automation."
+      - "Ran resilience programmes (failover drills, game days) and enterprise observability on Kubernetes and OpenShift."
+  - role: Technical Lead, IBM Cloud Object Storage (Satellite)
+    company: "Infinite Computer Solutions (client: IBM)"
+    period: May 2021 – Oct 2022
+    place: Bangalore
+    points:
+      - "Led onboarding of COS to IBM Cloud Satellite for regulated and air-gapped deployments."
+      - "Standardised Kubernetes manifests, Helm charts and CI/CD pipelines as the delivery model."
+  - role: Senior Systems Engineer and Deployment Lead
+    company: ARRIS International
+    period: Nov 2016 – Jan 2019
+    place: Bangalore, Horsham and Phoenix
+    points:
+      - "Built a global 24x7 NOC from scratch across three sites, with runbooks, escalation and SLA frameworks."
+      - "Delivered Versa SD-WAN and managed Wi-Fi for major US carriers, including MPLS to SD-WAN migrations."
+  - role: Senior Network Engineer and Systems Integrator
+    company: "QuadGen Wireless (clients: Facebook, BSNL)"
+    period: Oct 2015 – Nov 2016
+    place: Bangalore
+    points:
+      - "Worked with Facebook R&D on Express Wi-Fi for rural India: VPN topologies, zero-touch deployment and AAA."
+  - role: Network Software Engineer
+    company: Trimax Infrastructure
+    period: Jun 2014 – Oct 2015
+    place: Bangalore
+    points:
+      - "Automated MPLS circuit provisioning and fault detection in Python and Bash; built NOC dashboards."
 
-skills:
-  - Network Automation
-  - Ansible
-  - Python
-  - Cloud
-  - CI/CD
-  - Architecture
+skill_groups:
+  - name: Cloud
+    items: [AWS, Azure, IBM Cloud, Satellite, OpenStack]
+  - name: Infrastructure as Code
+    items: [Terraform, Ansible, Helm, GitOps, Python, Go]
+  - name: CI/CD and DevSecOps
+    items: [Tekton, Jenkins, GitHub Actions, Secrets Management]
+  - name: AI and AIOps
+    items: [Ollama, LangChain, RAG, Azure OpenAI, Agentic Automation]
+  - name: Containers
+    items: [Kubernetes, OpenShift, Docker, k3s]
+  - name: Observability and SRE
+    items: [SLOs, Prometheus, Grafana, Loki, ClickHouse, Sysdig, Elastic]
+  - name: Compliance
+    items: [SOC 2, ISO 27001, FedRAMP, GDPR, DORA]
+  - name: Networking
+    items: [BGP, OSPF, MPLS, SD-WAN, BMP, DNS]
+
+certifications:
+  - { name: "IBM Certified Advocate Plus", org: "IBM Cloud" }
+  - { name: "Microsoft Certified Solutions Associate", org: "Microsoft" }
+  - { name: "Silver Peak SD-WAN Specialist", org: "Silver Peak / HPE" }
+  - { name: "IBM First-Line Manager", org: "IBM Leadership Academy" }
+  - { name: "B.Tech, Information Technology", org: "Graduated 2012" }
 
 work:
-  - title: Project One
-    summary: What it is and the outcome, in a sentence or two.
-    url: https://github.com/simonbraj
-  - title: Project Two
-    summary: What it is and the outcome, in a sentence or two.
-    url: https://github.com/simonbraj
-  - title: Project Three
-    summary: What it is and the outcome, in a sentence or two.
-    url: https://github.com/simonbraj
+  - title: BMP Observability Lab
+    summary: "A home lab that streams BGP Monitoring Protocol data from FRR routers through OpenBMP, Kafka and Vector into Loki and ClickHouse, visualised in Grafana, all on k3s."
+    tags: [BGP, Kafka, ClickHouse, Grafana, k3s]
+  - title: NetPulse
+    summary: "LLM/RAG infrastructure intelligence that answers questions across inventory, config state, runbooks and compliance, with the model running on-premises."
+    tags: [Ollama, LangChain, RAG]
+  - title: CharlieWare
+    summary: "AI-enabled operations platform that automates frequent DevOps workflows and surfaces triage insights to cut MTTR."
+    tags: [AIOps, Automation]

@@ -24,14 +24,39 @@ layout: default
   </div>
 </section>
 
+<section class="block" id="impact">
+  <h2 class="reveal">Impact.</h2>
+  <div class="bento two">
+    {% for h in p.highlights %}
+    <div class="card static reveal"><h3>{{ h.title }}</h3><p>{{ h.text }}</p></div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="block" id="recognition">
+  <h2 class="reveal">Recognition.</h2>
+  <div class="awards">
+    {% for r in p.recognitions %}
+    <div class="award reveal">
+      <span class="ico" aria-hidden="true">{{ r.icon }}</span>
+      <h3>{{ r.title }}</h3>
+      <p>{{ r.detail }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
 <section class="block" id="career">
   <h2 class="reveal">Career.</h2>
   <ol class="timeline">
     {% for c in p.career %}
     <li class="reveal">
-      <span class="period">{{ c.period }}</span>
-      <h3>{{ c.role }} <em>{{ c.company }}</em></h3>
-      <p>{{ c.summary }}</p>
+      <div class="period">{{ c.period }}<small>{{ c.place }}</small></div>
+      <div>
+        <h3>{{ c.role }}</h3>
+        <p class="co">{{ c.company }}</p>
+        <ul>{% for pt in c.points %}<li>{{ pt }}</li>{% endfor %}</ul>
+      </div>
     </li>
     {% endfor %}
   </ol>
@@ -39,20 +64,34 @@ layout: default
 
 <section class="block" id="skills">
   <h2 class="reveal">Skills.</h2>
-  <ul class="chips">
-    {% for s in p.skills %}<li class="reveal">{{ s }}</li>{% endfor %}
-  </ul>
+  <div class="skillgrid">
+    {% for g in p.skill_groups %}
+    <div class="skillcard reveal">
+      <h3>{{ g.name }}</h3>
+      <ul class="chips">{% for i in g.items %}<li>{{ i }}</li>{% endfor %}</ul>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="block" id="certs">
+  <h2 class="reveal">Certified.</h2>
+  <div class="certs">
+    {% for c in p.certifications %}
+    <div class="cert reveal"><strong>{{ c.name }}</strong><span>{{ c.org }}</span></div>
+    {% endfor %}
+  </div>
 </section>
 
 <section class="block" id="work">
   <h2 class="reveal">Work.</h2>
   <div class="bento">
     {% for w in p.work %}
-    <a class="card reveal" href="{{ w.url }}">
+    <div class="card static reveal">
       <h3>{{ w.title }}</h3>
       <p>{{ w.summary }}</p>
-      <span class="more">Learn more &rsaquo;</span>
-    </a>
+      <ul class="chips small">{% for t in w.tags %}<li>{{ t }}</li>{% endfor %}</ul>
+    </div>
     {% endfor %}
   </div>
 </section>
