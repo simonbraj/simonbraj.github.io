@@ -1,99 +1,68 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Your Name — Your Title</title>
-  <meta name="description" content="Personal site of Your Name, Your Title.">
-  <meta property="og:title" content="Your Name — Your Title">
-  <meta property="og:description" content="One-line tagline goes here.">
-  <meta property="og:type" content="website">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <a class="skip" href="#main">Skip to content</a>
+---
+layout: default
+---
+{% assign p = site.data.profile %}
 
-  <header class="site-header">
-    <a class="logo" href="#top" aria-label="Home">YN</a>
-    <nav aria-label="Primary">
-      <a href="#about">About</a>
-      <a href="#career">Career</a>
-      <a href="#skills">Skills</a>
-      <a href="#work">Work</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
+<section class="hero" id="top">
+  <p class="eyebrow reveal">{{ p.title }} · {{ p.focus }}</p>
+  <h1 class="reveal">{{ p.name }}</h1>
+  <p class="tagline reveal">{{ p.tagline_before }} <span class="grad">{{ p.tagline_emphasis }}</span> {{ p.tagline_after }}</p>
+  <div class="cta reveal">
+    <a class="btn primary" href="{{ p.links.linkedin }}">Get in touch</a>
+    <a class="btn link" href="#career">See my career &rsaquo;</a>
+  </div>
+  <div class="glow" aria-hidden="true"></div>
+</section>
 
-  <main id="main">
-    <section class="hero" id="top">
-      <p class="badge">Your Title · Your Focus Area</p>
-      <h1>Your Name</h1>
-      <p class="tagline">I turn <em>real</em> problems into systems that people can build, run, and trust.</p>
-      <div class="cta">
-        <a class="btn primary" href="https://www.linkedin.com/in/YOUR-LINKEDIN/">Get in touch</a>
-        <a class="btn" href="#career">See my career</a>
-      </div>
-      <ul class="social" aria-label="Profiles">
-        <li><a href="https://www.linkedin.com/in/YOUR-LINKEDIN/">LinkedIn</a></li>
-        <li><a href="https://github.com/simonbraj">GitHub</a></li>
-      </ul>
-    </section>
+<section class="block" id="about">
+  <h2 class="reveal">About.</h2>
+  <p class="lead reveal">{{ p.about }}</p>
+  <div class="stats">
+    {% for s in p.stats %}
+    <div class="stat reveal"><strong>{{ s.value }}</strong><span>{{ s.label }}</span></div>
+    {% endfor %}
+  </div>
+</section>
 
-    <section id="about">
-      <h2>About</h2>
-      <p>Write 3–4 sentences: what you do, what you care about, and what you're known for.</p>
-    </section>
+<section class="block" id="career">
+  <h2 class="reveal">Career.</h2>
+  <ol class="timeline">
+    {% for c in p.career %}
+    <li class="reveal">
+      <span class="period">{{ c.period }}</span>
+      <h3>{{ c.role }} <em>{{ c.company }}</em></h3>
+      <p>{{ c.summary }}</p>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
 
-    <section id="career">
-      <h2>Career</h2>
-      <ol class="timeline">
-        <li>
-          <h3>Role Title <span>· Company</span></h3>
-          <p class="meta">2022 – Present</p>
-          <p>One or two lines on scope and impact.</p>
-        </li>
-        <li>
-          <h3>Previous Role <span>· Company</span></h3>
-          <p class="meta">2018 – 2022</p>
-          <p>One or two lines on scope and impact.</p>
-        </li>
-      </ol>
-    </section>
+<section class="block" id="skills">
+  <h2 class="reveal">Skills.</h2>
+  <ul class="chips">
+    {% for s in p.skills %}<li class="reveal">{{ s }}</li>{% endfor %}
+  </ul>
+</section>
 
-    <section id="skills">
-      <h2>Skills</h2>
-      <ul class="chips">
-        <li>Network Automation</li>
-        <li>Ansible</li>
-        <li>Python</li>
-        <li>Cloud</li>
-        <li>CI/CD</li>
-      </ul>
-    </section>
+<section class="block" id="work">
+  <h2 class="reveal">Work.</h2>
+  <div class="bento">
+    {% for w in p.work %}
+    <a class="card reveal" href="{{ w.url }}">
+      <h3>{{ w.title }}</h3>
+      <p>{{ w.summary }}</p>
+      <span class="more">Learn more &rsaquo;</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
 
-    <section id="work">
-      <h2>Work</h2>
-      <div class="cards">
-        <article>
-          <h3>Project One</h3>
-          <p>What it is and the outcome, in a sentence or two.</p>
-          <a href="https://github.com/simonbraj">View on GitHub →</a>
-        </article>
-        <article>
-          <h3>Project Two</h3>
-          <p>What it is and the outcome, in a sentence or two.</p>
-          <a href="https://github.com/simonbraj">View on GitHub →</a>
-        </article>
-      </div>
-    </section>
-
-    <section id="contact">
-      <h2>Contact</h2>
-      <p>The best way to reach me is <a href="https://www.linkedin.com/in/YOUR-LINKEDIN/">LinkedIn</a>.</p>
-    </section>
-  </main>
-
-  <footer>© <span id="year">2026</span> Your Name</footer>
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
-</body>
-</html>
+<section class="block contact" id="contact">
+  <h2 class="reveal">Let's talk.</h2>
+  <p class="lead reveal">The best way to reach me is LinkedIn.</p>
+  <div class="cta reveal">
+    <a class="btn primary" href="{{ p.links.linkedin }}">LinkedIn</a>
+    <a class="btn" href="{{ p.links.github }}">GitHub</a>
+    <a class="btn" href="mailto:{{ p.links.email }}">Email</a>
+  </div>
+</section>

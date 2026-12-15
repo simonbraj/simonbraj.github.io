@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>{{ site.data.profile.name }} — {{ site.data.profile.title }}</title>
+  {% seo title=false %}
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+  <script defer src="{{ '/assets/js/main.js' | relative_url }}"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="logo" href="#top" aria-label="Home">{{ site.data.profile.initials }}</a>
+      <nav aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#career">Career</a>
+        <a href="#skills">Skills</a>
+        <a href="#work">Work</a>
+        <a class="pill" href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    {{ content }}
+  </main>
+  <footer>
+    <p>© {{ 'now' | date: "%Y" }} {{ site.data.profile.name }}. All rights reserved.</p>
+  </footer>
+</body>
+</html>

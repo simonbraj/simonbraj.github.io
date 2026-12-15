@@ -1,0 +1,16 @@
+# Site settings — GitHub Pages builds this automatically (no build step needed)
+title: Your Name
+description: Your Title — one-line tagline.
+url: "https://simonbraj.github.io"
+baseurl: ""
+
+# GitHub Pages-supported base theme. The local _layouts/ and assets/ override it,
+# so the Apple-style design below is what visitors see.
+theme: minima
+plugins:
+  - jekyll-seo-tag
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock

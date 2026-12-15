@@ -1,0 +1,51 @@
+# ✏️  Edit ONLY this file to change your site's content.
+name: Your Name
+initials: YN
+title: Your Title
+focus: Your Focus Area
+tagline_before: "I turn"
+tagline_emphasis: "real problems"
+tagline_after: "into systems people can build, run, and trust."
+
+about: >
+  Write three or four sentences here: what you do, what you care about,
+  and what you're known for. Keep it human and specific.
+
+links:
+  linkedin: https://www.linkedin.com/in/YOUR-LINKEDIN/
+  github: https://github.com/simonbraj
+  email: simonbraj@hotmail.com
+
+stats:
+  - { value: "10+", label: "Years of experience" }
+  - { value: "50+", label: "Projects delivered" }
+  - { value: "5",   label: "Certifications" }
+
+career:
+  - role: Role Title
+    company: Company
+    period: 2022 – Present
+    summary: One or two lines on scope and impact.
+  - role: Previous Role
+    company: Company
+    period: 2018 – 2022
+    summary: One or two lines on scope and impact.
+
+skills:
+  - Network Automation
+  - Ansible
+  - Python
+  - Cloud
+  - CI/CD
+  - Architecture
+
+work:
+  - title: Project One
+    summary: What it is and the outcome, in a sentence or two.
+    url: https://github.com/simonbraj
+  - title: Project Two
+    summary: What it is and the outcome, in a sentence or two.
+    url: https://github.com/simonbraj
+  - title: Project Three
+    summary: What it is and the outcome, in a sentence or two.
+    url: https://github.com/simonbraj
